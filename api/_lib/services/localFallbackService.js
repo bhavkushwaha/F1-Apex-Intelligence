@@ -1,4 +1,12 @@
-import fallbackData from "../data/fallbackRaceData.json" with { type: "json" };
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const fallbackData = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "..", "data", "fallbackRaceData.json"), "utf8")
+);
 
 const fallbackRaces = [...fallbackData.races].sort(
   (left, right) => new Date(right.date_start).getTime() - new Date(left.date_start).getTime()
