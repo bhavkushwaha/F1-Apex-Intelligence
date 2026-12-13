@@ -78,9 +78,9 @@ export function TrackCanvas({ outline, rotation, flipY = true, timeRef, getCars,
         projected.forEach(([x, y], i) => (i ? path.lineTo(tx(x), ty(y)) : path.moveTo(tx(x), ty(y))));
         path.closePath();
         const width = Math.max(7, Math.min(22, 10 * cam.z));
-        ctx.strokeStyle = "#1a2438"; ctx.lineWidth = width + 4; ctx.stroke(path);
-        ctx.strokeStyle = "#24314b"; ctx.lineWidth = width; ctx.stroke(path);
-        ctx.strokeStyle = "rgba(169,180,200,0.22)"; ctx.lineWidth = 1; ctx.stroke(path);
+        ctx.strokeStyle = "#1b1b20"; ctx.lineWidth = width + 4; ctx.stroke(path);
+        ctx.strokeStyle = "#2c2c33"; ctx.lineWidth = width; ctx.stroke(path);
+        ctx.strokeStyle = "rgba(200,200,210,0.2)"; ctx.lineWidth = 1; ctx.stroke(path);
 
         // start / finish line
         const [ax, ay] = projected[0], [bx, by] = projected[Math.min(3, projected.length - 1)];
@@ -104,19 +104,19 @@ export function TrackCanvas({ outline, rotation, flipY = true, timeRef, getCars,
         ctx.globalAlpha = c.dim ? 0.35 : 1;
         if (focus) {
           ctx.beginPath(); ctx.arc(sx, sy, r + 7, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(177,92,255,0.22)"; ctx.fill();
-          ctx.strokeStyle = "#b15cff"; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = "rgba(225, 6, 0,0.22)"; ctx.fill();
+          ctx.strokeStyle = "#e10600"; ctx.lineWidth = 1.5; ctx.stroke();
         }
         ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
         ctx.fillStyle = c.color; ctx.fill();
-        ctx.strokeStyle = "#070b14"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = "#050505"; ctx.lineWidth = 2; ctx.stroke();
 
         const showLabel = labels === "all" || (labels === "focus" && (focus || highlight.includes(c.n)));
         if (showLabel) {
           ctx.font = `600 12px ${fam}`;
           const tw = ctx.measureText(c.code).width;
           const lx = sx + r + 4, ly = sy - 8;
-          ctx.fillStyle = "rgba(7,11,20,0.82)";
+          ctx.fillStyle = "rgba(5,5,5,0.85)";
           ctx.fillRect(lx - 3, ly, tw + 6, 16);
           ctx.fillStyle = c.color; ctx.fillRect(lx - 3, ly, 2, 16);
           ctx.fillStyle = "#e8edf5"; ctx.fillText(c.code, lx + 1, ly + 12);

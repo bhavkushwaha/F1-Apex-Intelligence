@@ -70,7 +70,7 @@ export default async function Home() {
             <>
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-sm text-ink-2">
-                  The latest race, replayed on real car positions. <Link href={`/replay/${latest.data.session_key}`} className="font-semibold text-purple hover:underline">Open the full replay</Link>
+                  The latest race, replayed on real car positions. <Link href={`/replay/${latest.data.session_key}`} className="font-semibold text-accent hover:underline">Open the full replay</Link>
                 </p>
               </div>
               <ReplayPlayer sessionKey={latest.data.session_key} compact autoplay />
@@ -81,11 +81,11 @@ export default async function Home() {
         </section>
 
         <div className="grid content-start gap-4 sm:grid-cols-2 2xl:grid-cols-1">
-          <Panel title={last.data ? `${last.data.raceName}, podium` : "Last race"} right={last.data && <Link className="text-xs text-purple hover:underline" href={`/race/${last.data.season}/${last.data.round}`}>Full result</Link>}>
+          <Panel title={last.data ? `${last.data.raceName}, podium` : "Last race"} right={last.data && <Link className="text-xs text-accent hover:underline" href={`/race/${last.data.season}/${last.data.round}`}>Full result</Link>}>
             {last.data ? <Podium race={last.data} /> : <div className="p-4"><SourceError message={last.error || ""} /></div>}
           </Panel>
 
-          <Panel title={`${seasonYear} drivers' championship`} right={<Link className="text-xs text-purple hover:underline" href="/standings">Standings</Link>}>
+          <Panel title={`${seasonYear} drivers' championship`} right={<Link className="text-xs text-accent hover:underline" href="/standings">Standings</Link>}>
             {drivers.data ? (
               <table className="tbl">
                 <tbody>
@@ -116,7 +116,7 @@ export default async function Home() {
         <Panel title={upcoming ? "Next race" : `${seasonYear} season`}>
           {upcoming ? (
             <div className="flex items-center gap-4 p-4">
-              <CircuitThumb outline={outlineForJolpica(upcoming.Circuit.circuitId)} size={96} color="var(--color-purple)" />
+              <CircuitThumb outline={outlineForJolpica(upcoming.Circuit.circuitId)} size={96} color="var(--color-accent)" />
               <div className="min-w-0">
                 <div className="text-xs text-mute">Round {upcoming.round} · {fmtDate(upcoming.date)}</div>
                 <div className="display truncate text-3xl font-bold" style={{ fontWeight: 700 }}>{upcoming.raceName}</div>
@@ -142,7 +142,7 @@ export default async function Home() {
               {teams.data?.standings[0] && (
                 <div className="mt-3 text-sm text-ink-2">Constructors&apos; title: <span className="font-semibold text-ink">{teams.data.standings[0].Constructor.name}</span> with {teams.data.standings[0].points} points.</div>
               )}
-              <Link href="/calendar" className="mt-3 inline-block text-sm font-semibold text-purple hover:underline">See the calendar</Link>
+              <Link href="/calendar" className="mt-3 inline-block text-sm font-semibold text-accent hover:underline">See the calendar</Link>
             </div>
           )}
           {races.length > 0 && (
@@ -150,7 +150,7 @@ export default async function Home() {
               <div className="mb-1 flex justify-between text-xs text-mute"><span>Season progress</span><span className="num">{done} of {races.length}</span></div>
               <div className="flex gap-[2px]">
                 {races.map((r) => (
-                  <Link key={r.round} href={`/race/${r.season}/${r.round}`} title={r.raceName} className="h-2 flex-1 rounded-[1px]" style={{ background: Number(r.round) <= done ? "var(--color-purple)" : "var(--color-line-2)" }} />
+                  <Link key={r.round} href={`/race/${r.season}/${r.round}`} title={r.raceName} className="h-2 flex-1 rounded-[1px]" style={{ background: Number(r.round) <= done ? "var(--color-accent)" : "var(--color-line-2)" }} />
                 ))}
               </div>
             </div>
@@ -174,7 +174,7 @@ export default async function Home() {
           </div>
         </Panel>
 
-        <Panel title="Constructors" right={<Link className="text-xs text-purple hover:underline" href="/standings#constructors">All teams</Link>}>
+        <Panel title="Constructors" right={<Link className="text-xs text-accent hover:underline" href="/standings#constructors">All teams</Link>}>
           {teams.data ? (
             <div className="grid gap-1.5 p-4">
               {teams.data.standings.slice(0, 10).map((s) => {
@@ -204,8 +204,8 @@ export default async function Home() {
             { href: "/standings", t: "Title fight, round by round", d: "Points progression for any season since 1950." },
             { href: "/history", t: "Every champion", d: "Seventy-plus years of titles, wins and poles." },
           ].map((x) => (
-            <Link key={x.href} href={x.href} className="panel group p-4 transition-colors hover:border-purple/60">
-              <div className="font-semibold group-hover:text-purple">{x.t}</div>
+            <Link key={x.href} href={x.href} className="panel group p-4 transition-colors hover:border-accent/60">
+              <div className="font-semibold group-hover:text-accent">{x.t}</div>
               <p className="mt-1 text-sm text-ink-2">{x.d}</p>
             </Link>
           ))}

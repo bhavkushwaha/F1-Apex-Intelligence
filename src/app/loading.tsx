@@ -1,10 +1,9 @@
+import { FactLoader } from "@/components/FactLoader";
+
 export default function Loading() {
   return (
-    <div className="grid gap-3" aria-busy="true" aria-label="Loading">
-      <div className="skeleton h-14 w-72" />
-      <div className="grid gap-3 lg:grid-cols-3">
-        <div className="skeleton h-64" /><div className="skeleton h-64" /><div className="skeleton h-64" />
-      </div>
+    <div className="panel mt-2">
+      <FactLoader label="Loading from the archive…" hint="The first visit to a page fetches fresh data; after that it's cached." className="min-h-[60vh]" />
     </div>
   );
 }

@@ -79,7 +79,7 @@ export default async function RacePage({ params }: { params: Promise<{ season: s
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-5 border-b border-line pb-4">
-        <CircuitThumb outline={outlineForJolpica(race.Circuit.circuitId)} size={88} color="var(--color-purple)" />
+        <CircuitThumb outline={outlineForJolpica(race.Circuit.circuitId)} size={88} color="var(--color-accent)" />
         <div className="min-w-0 flex-1">
           <div className="text-sm text-ink-2">
             <Link href={`/calendar?season=${season}`} className="hover:text-ink">{season} season</Link> · Round {round} · {fmtDate(race.date)}
@@ -183,7 +183,7 @@ export default async function RacePage({ params }: { params: Promise<{ season: s
         <Panel title="Lap chart" right={<span className="text-xs font-normal text-mute">position at the end of every lap · 0 is the grid · hover a line to isolate it</span>}>
           <div className="p-3">
             <LineChart series={lapSeries} xLabels={["Grid", ...laps.map((l) => `Lap ${l.number}`)]} invert yMin={1} yMax={results.length} height={460}
-              xTicks={(i) => (i === 0 ? "Grid" : i % 5 === 0 ? String(i) : null)} yFormat={(v) => `P${v}`} ariaLabel="Lap chart" />
+              firstTick="Grid" tickEvery={5} yPrefix="P" ariaLabel="Lap chart" />
           </div>
         </Panel>
       )}

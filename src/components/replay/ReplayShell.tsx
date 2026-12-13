@@ -37,7 +37,7 @@ const FLAG_STYLE: Record<Flag["kind"], { bg: string; fg: string }> = {
   SC: { bg: "var(--color-yellow)", fg: "#1a1400" },
   VSC: { bg: "rgba(255,210,63,0.3)", fg: "var(--color-yellow)" },
   RED: { bg: "var(--color-red)", fg: "#fff" },
-  CHEQUERED: { bg: "#fff", fg: "#0a0f1a" },
+  CHEQUERED: { bg: "#fff", fg: "#08080a" },
 };
 
 export function ReplayShell({ source, compact = false, autoplay = false }: { source: ReplaySource; compact?: boolean; autoplay?: boolean }) {
@@ -145,7 +145,7 @@ export function ReplayShell({ source, compact = false, autoplay = false }: { sou
       <div className={`grid gap-3 ${compact ? "lg:grid-cols-[1fr_300px]" : "xl:grid-cols-[1fr_360px]"}`}>
         {/* map */}
         <div className={`panel relative overflow-hidden ${compact ? "h-[300px] sm:h-[460px]" : "h-[320px] sm:h-[560px] xl:h-[640px]"}`}>
-          <div className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(169,180,200,0.12) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+          <div className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(200,200,210,0.09) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
           <TrackCanvas
             outline={source.outline}
             rotation={source.rotation}
@@ -160,7 +160,7 @@ export function ReplayShell({ source, compact = false, autoplay = false }: { sou
           />
           {buffering && (
             <div className="absolute left-3 top-3 flex items-center gap-2 rounded bg-night/90 px-3 py-1.5 text-xs font-semibold text-ink-2 ring-1 ring-line-2">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-purple" /> Loading car positions…
+              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> Loading car positions…
             </div>
           )}
           {!compact && (
@@ -192,7 +192,7 @@ export function ReplayShell({ source, compact = false, autoplay = false }: { sou
               <button
                 key={r.n}
                 onClick={() => setFollow((f) => (f === r.n ? null : r.n))}
-                className={`absolute inset-x-0 flex items-center gap-2 px-3 text-left text-sm transition-[top] duration-500 ease-out hover:bg-white/[0.03] ${follow === r.n ? "bg-purple/15" : ""}`}
+                className={`absolute inset-x-0 flex items-center gap-2 px-3 text-left text-sm transition-[top] duration-500 ease-out hover:bg-white/[0.03] ${follow === r.n ? "bg-accent/15" : ""}`}
                 style={{ top: i * ROW + 4, height: ROW }}
                 aria-pressed={follow === r.n}
               >

@@ -65,12 +65,12 @@ export default async function ReplayIndex({ searchParams }: { searchParams: Prom
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {modern.map((m) => (
               <div key={m.key} className="panel group flex items-center gap-3 p-3 transition-colors hover:border-line-2">
-                <CircuitThumb outline={m.outline} size={60} className="shrink-0 transition-[stroke] group-hover:[&_path]:stroke-purple" />
+                <CircuitThumb outline={m.outline} size={60} className="shrink-0 transition-[stroke] group-hover:[&_path]:stroke-accent" />
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-semibold">{m.name.replace(" Grand Prix", " GP")}</div>
                   <div className="truncate text-xs text-mute">{m.circuit} · {fmtDate(m.date)}</div>
                   <div className="mt-2 flex gap-1.5">
-                    <Link href={`/replay/${m.race}`} className="chip h-7 border-purple/60 text-ink">Replay race</Link>
+                    <Link href={`/replay/${m.race}`} className="chip h-7 border-accent/60 text-ink">Replay race</Link>
                     {m.sprint && <Link href={`/replay/${m.sprint}`} className="chip h-7">Sprint</Link>}
                   </div>
                 </div>
@@ -101,7 +101,7 @@ export default async function ReplayIndex({ searchParams }: { searchParams: Prom
               const outline = outlineForJolpica(r.Circuit.circuitId);
               return (
                 <Link key={r.round} href={`/replay/classic/${r.season}/${r.round}`} className="panel group flex items-center gap-3 p-3 transition-colors hover:border-line-2">
-                  <CircuitThumb outline={outline} size={52} className="shrink-0 group-hover:[&_path]:stroke-purple" />
+                  <CircuitThumb outline={outline} size={52} className="shrink-0 group-hover:[&_path]:stroke-accent" />
                   <div className="min-w-0">
                     <div className="truncate font-semibold">{r.raceName.replace(" Grand Prix", " GP")}</div>
                     <div className="truncate text-xs text-mute">Round {r.round} · {fmtDate(r.date)}</div>

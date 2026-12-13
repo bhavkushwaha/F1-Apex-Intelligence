@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fmtGap, fmtLap } from "@/lib/format";
 import type { ReplayChunk, ReplayMeta } from "@/lib/replay-types";
 import { Tyre, tyreColor } from "@/components/ui";
+import { FactLoader } from "@/components/FactLoader";
 import { ReplayShell, type ReplaySource } from "./ReplayShell";
 import { lastAtOrBefore, sampleFlat, type Band, type Car, type FeedItem, type Flag, type Marker, type TowerRow } from "./engine";
 
@@ -314,14 +315,8 @@ export function ReplaySkeleton({ compact = false }: { compact?: boolean }) {
     <div className="grid gap-3" aria-busy="true">
       <div className="panel h-[68px] skeleton" />
       <div className={`grid gap-3 ${compact ? "lg:grid-cols-[1fr_300px]" : "xl:grid-cols-[1fr_360px]"}`}>
-        <div className={`panel grid place-items-center ${compact ? "h-[380px] sm:h-[460px]" : "h-[560px] xl:h-[640px]"}`}>
-          <div className="text-center">
-            <svg width="64" height="64" viewBox="0 0 32 32" className="mx-auto animate-pulse" aria-hidden>
-              <path d="M5 24 L16 7 L27 24" fill="none" stroke="var(--color-purple)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-            </svg>
-            <p className="mt-3 text-sm text-ink-2">Loading timing, laps and race control…</p>
-            <p className="mt-1 text-xs text-mute">A race seen for the first time takes about 10 seconds.</p>
-          </div>
+        <div className={`panel grid place-items-center ${compact ? "min-h-[300px] sm:h-[460px]" : "min-h-[420px] sm:h-[560px] xl:h-[640px]"}`}>
+          <FactLoader label="Loading timing, laps and race control…" hint="A race seen for the first time takes about 10 seconds." />
         </div>
         <div className="panel skeleton h-[300px] xl:h-auto" />
       </div>

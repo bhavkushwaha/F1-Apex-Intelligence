@@ -70,7 +70,7 @@ export default async function History() {
               {[...list].reverse().map((c) => (
                 <div key={c.season} className="bg-panel p-3">
                   <div className="flex items-baseline justify-between">
-                    <Link href={`/standings?season=${c.season}`} className="display text-2xl font-bold hover:text-purple" style={{ fontWeight: 700 }}>{c.season}</Link>
+                    <Link href={`/standings?season=${c.season}`} className="display text-2xl font-bold hover:text-accent" style={{ fontWeight: 700 }}>{c.season}</Link>
                     {c.live && <span className="text-[10px] text-mute">leader after round {c.live.round} of {c.live.of}</span>}
                   </div>
                   <Link href={`/drivers/${c.driverId}`} className="mt-1 flex items-center gap-2 hover:underline">

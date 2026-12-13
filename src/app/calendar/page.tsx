@@ -43,11 +43,11 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
             const isNext = i === nextIdx;
             const past = new Date(sessionIso(r) || r.date).getTime() < now;
             return (
-              <li key={r.round} className={`panel flex gap-4 p-4 ${isNext ? "border-purple/70 shadow-[0_0_0_1px_rgba(177,92,255,0.35)]" : ""} ${past ? "" : ""}`}>
+              <li key={r.round} className={`panel flex gap-4 p-4 ${isNext ? "border-accent/70 shadow-[0_0_0_1px_rgba(225, 6, 0,0.35)]" : ""} ${past ? "" : ""}`}>
                 <div className="flex w-12 shrink-0 flex-col items-center">
                   <span className="text-[10px] text-mute">Round</span>
                   <span className="display text-3xl font-bold" style={{ fontWeight: 700 }}>{r.round}</span>
-                  <CircuitThumb outline={outlineForJolpica(r.Circuit.circuitId)} size={48} className="mt-2" color={isNext ? "var(--color-purple)" : past ? "var(--color-mute)" : "var(--color-ink-2)"} />
+                  <CircuitThumb outline={outlineForJolpica(r.Circuit.circuitId)} size={48} className="mt-2" color={isNext ? "var(--color-accent)" : past ? "var(--color-mute)" : "var(--color-ink-2)"} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
@@ -55,7 +55,7 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
                       <h2 className="truncate text-lg font-bold">{r.raceName}</h2>
                       <div className="truncate text-xs text-mute">{r.Circuit.circuitName}, {r.Circuit.Location.locality}, {r.Circuit.Location.country}</div>
                     </div>
-                    {isNext && <span className="shrink-0 rounded bg-purple px-2 py-0.5 text-xs font-bold text-white">Next</span>}
+                    {isNext && <span className="shrink-0 rounded bg-accent px-2 py-0.5 text-xs font-bold text-white">Next</span>}
                     {r.Sprint && <span className="shrink-0 rounded border border-line-2 px-2 py-0.5 text-[11px] text-ink-2">Sprint weekend</span>}
                   </div>
                   {res ? (
@@ -65,7 +65,7 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
                         <span className="text-mute">Winner</span>
                         <Link href={`/drivers/${res.Driver.driverId}`} className="font-semibold hover:underline">{res.Driver.givenName} {res.Driver.familyName}</Link>
                       </span>
-                      <Link href={`/race/${r.season}/${r.round}`} className="text-xs font-semibold text-purple hover:underline">Race report</Link>
+                      <Link href={`/race/${r.season}/${r.round}`} className="text-xs font-semibold text-accent hover:underline">Race report</Link>
                     </div>
                   ) : (
                     <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">

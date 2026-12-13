@@ -6,9 +6,11 @@ export type Series = { id: string; label: string; color: string; dashed?: boolea
 type Props = {
   series: Series[];
   xLabels: string[]; // tooltip title per x index
-  xTicks?: (i: number) => string | null;
+  /** label every n-th x position (1-based numbering); props stay serialisable for server pages */
+  tickEvery?: number;
+  firstTick?: string; // label for index 0, e.g. "Grid"
   height?: number;
-  yFormat?: (v: number) => string;
+  yPrefix?: string;
   invert?: boolean; // e.g. positions, where 1 is the top
   yMin?: number;
   yMax?: number;
@@ -17,7 +19,9 @@ type Props = {
 };
 
 /** Multi-series line chart with a crosshair tooltip and de-collided end labels. */
-export function LineChart({ series, xLabels, xTicks, height = 380, yFormat = (v) => String(v), invert = false, yMin, yMax, endLabels = true, ariaLabel }: Props) {
+export function LineChart({ series, xLabels, tickEvery = 2, firstTick, height = 380, yPrefix = "", invert = false, yMin, yMax, endLabels = true, ariaLabel }: Props) {
+  const yFormat = (v: number) => `${yPrefix}${v}`;
+  const xTicks = (i: number) => (i === 0 && firstTick ? firstTick : (firstTick ? i : i + 1) % tickEvery === 0 ? String(firstTick ? i : i + 1) : null);
   const ref = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
@@ -70,7 +74,7 @@ export function LineChart({ series, xLabels, xTicks, height = 380, yFormat = (v)
           </g>
         ))}
         {xLabels.map((_, i) => {
-          const t = xTicks?.(i);
+          const t = xTicks(i);
           return t ? <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--color-mute)">{t}</text> : null;
         })}
         {hover != null && <line x1={x(hover)} x2={x(hover)} y1={padT} y2={H - padB} stroke="var(--color-ink-2)" strokeOpacity={0.4} />}

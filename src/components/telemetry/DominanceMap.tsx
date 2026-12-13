@@ -60,7 +60,7 @@ export function DominanceMap({ ta, tb, colorA, colorB, hoverD }: { ta: Trace; tb
             <title>{`Mini-sector ${i + 1}: ${(s.gain).toFixed(3)} s`}</title>
           </path>
         ))}
-        {data.marker && <circle cx={data.marker[0]} cy={data.marker[1]} r={6} fill="#fff" stroke="#070b14" strokeWidth={2} />}
+        {data.marker && <circle cx={data.marker[0]} cy={data.marker[1]} r={6} fill="#fff" stroke="#050505" strokeWidth={2} />}
       </svg>
       <div className="mt-1 flex justify-between text-xs text-ink-2">
         <span><span className="font-bold" style={{ color: colorA }}>{data.aWins}</span> mini-sectors</span>

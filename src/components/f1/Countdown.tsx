@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-export function Countdown({ iso, className = "" }: { iso: string; className?: string }) {
+export function Countdown({ iso, className = "", caption }: { iso: string; className?: string; caption?: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -24,7 +24,7 @@ export function Countdown({ iso, className = "" }: { iso: string; className?: st
           <div className="text-[10px] text-mute">{label}</div>
         </div>
       ))}
-      <div className="self-center text-xs text-ink-2">to lights out, {new Date(iso).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" })} your time</div>
+      <div className="self-center text-xs text-ink-2">{caption ?? `to lights out, ${new Date(iso).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" })} your time`}</div>
     </div>
   );
 }

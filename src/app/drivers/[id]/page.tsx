@@ -74,7 +74,7 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
         <p className="mt-2 text-sm text-ink-2">
           {driver.nationality}{age != null ? `, ${age} years old` : ""}{driver.dateOfBirth ? ` (born ${fmtDate(driver.dateOfBirth)})` : ""}
           {latestTeam ? ` · last raced for ${latestTeam.name}` : ""}
-          {driver.url && <> · <a className="text-purple hover:underline" href={driver.url} target="_blank" rel="noreferrer">Wikipedia</a></>}
+          {driver.url && <> · <a className="text-accent hover:underline" href={driver.url} target="_blank" rel="noreferrer">Wikipedia</a></>}
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
-        <Panel title="Wins and podiums by season" right={<span className="text-xs font-normal text-mute">solid: wins · faded: podiums · purple year: title</span>}>
+        <Panel title="Wins and podiums by season" right={<span className="text-xs font-normal text-mute">solid: wins · faded: podiums · red year: title</span>}>
           <div className="flex h-56 items-end gap-1 overflow-x-auto p-4">
             {seasons.map((s) => {
               const c = `#${teamColor([...s.teams.keys()].at(-1))}`;
@@ -101,7 +101,7 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
                   <div className="relative w-full rounded-t-sm" style={{ height: `${Math.max(2, (s.podiums / maxPod) * 100)}%`, background: `${c}55` }}>
                     <div className="absolute inset-x-0 bottom-0 rounded-t-sm" style={{ height: `${s.podiums ? (s.wins / s.podiums) * 100 : 0}%`, background: c }} />
                   </div>
-                  <span className={`num text-[10px] ${champ ? "font-bold text-purple" : "text-mute"}`}>{String(s.season).slice(2)}</span>
+                  <span className={`num text-[10px] ${champ ? "font-bold text-accent" : "text-mute"}`}>{String(s.season).slice(2)}</span>
                 </Link>
               );
             })}
@@ -114,7 +114,7 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
               <tbody>
                 {[...seasons].reverse().map((s) => (
                   <tr key={s.season}>
-                    <td><Link className={`hover:underline ${titles.includes(s.season) ? "font-bold text-purple" : ""}`} href={`/standings?season=${s.season}`}>{s.season}</Link></td>
+                    <td><Link className={`hover:underline ${titles.includes(s.season) ? "font-bold text-accent" : ""}`} href={`/standings?season=${s.season}`}>{s.season}</Link></td>
                     <td><span className="inline-flex items-center gap-2"><span className="stripe" style={{ background: `#${teamColor([...s.teams.keys()].at(-1))}` }} />{[...s.teams.values()].join(" / ")}</span></td>
                     <td className="r num">{s.races}</td>
                     <td className="r num">{s.best < 99 ? `P${s.best}` : "—"}</td>
@@ -132,7 +132,7 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
         {wins.length === 0 ? <p className="p-4 text-sm text-mute">No wins yet.</p> : (
           <div className="grid gap-x-6 p-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {[...wins].reverse().map(({ race, r }) => (
-              <Link key={`${race.season}-${race.round}`} href={`/race/${race.season}/${race.round}`} className="flex items-center gap-2 border-b border-line/60 py-1.5 text-sm hover:text-purple">
+              <Link key={`${race.season}-${race.round}`} href={`/race/${race.season}/${race.round}`} className="flex items-center gap-2 border-b border-line/60 py-1.5 text-sm hover:text-accent">
                 <span className="num w-10 text-xs text-mute">{race.season}</span>
                 <span className="truncate">{race.raceName.replace(" Grand Prix", " GP")}</span>
                 <span className="ml-auto text-xs text-mute">from P{r.grid}</span>

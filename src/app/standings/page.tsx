@@ -75,7 +75,7 @@ export default async function Standings({ searchParams }: { searchParams: Promis
           {series.length > 0 && labels.length > 1 && (
             <Panel title="How the title fight unfolded" right={<span className="text-xs font-normal text-mute">top 10, cumulative points · dashed line: second driver of a team</span>}>
               <div className="p-3">
-                <LineChart series={series} xLabels={labels} xTicks={(i) => (i % 2 === 0 ? String(i + 1) : null)} ariaLabel={`Points progression ${season}`} />
+                <LineChart series={series} xLabels={labels} tickEvery={2} ariaLabel={`Points progression ${season}`} />
               </div>
             </Panel>
           )}
@@ -125,7 +125,7 @@ export default async function Standings({ searchParams }: { searchParams: Promis
               </Panel>
               {teamSeries.length > 0 && labels.length > 1 && (
                 <Panel title="Constructors, round by round">
-                  <div className="p-3"><LineChart series={teamSeries} xLabels={labels} height={300} xTicks={(i) => (i % 4 === 0 ? String(i + 1) : null)} ariaLabel={`Constructor points ${season}`} /></div>
+                  <div className="p-3"><LineChart series={teamSeries} xLabels={labels} height={300} tickEvery={4} ariaLabel={`Constructor points ${season}`} /></div>
                 </Panel>
               )}
             </div>

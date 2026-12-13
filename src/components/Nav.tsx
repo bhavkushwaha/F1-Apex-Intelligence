@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const LINKS = [
+const LINKS: { href: string; label: string; badge?: string }[] = [
   { href: "/", label: "Pit wall" },
   { href: "/replay", label: "Race replay" },
   { href: "/telemetry", label: "Telemetry" },
@@ -11,13 +11,14 @@ const LINKS = [
   { href: "/calendar", label: "Calendar" },
   { href: "/drivers", label: "Drivers" },
   { href: "/history", label: "History" },
+  { href: "/2027", label: "2027", badge: "New" },
 ];
 
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label="Apex home">
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
-        <path d="M5 24 L16 7 L27 24" fill="none" stroke="var(--color-purple)" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M5 24 L16 7 L27 24" fill="none" stroke="var(--color-accent)" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" />
         <circle cx="16" cy="7" r="2.6" fill="#fff" />
       </svg>
       <span className="display text-[1.45rem] font-700 tracking-wide" style={{ fontWeight: 700 }}>APEX</span>
@@ -41,7 +42,8 @@ export function Nav() {
               className={`relative rounded px-3 py-2 text-sm font-semibold transition-colors ${active(l.href) ? "text-ink" : "text-ink-2 hover:text-ink"}`}
             >
               {l.label}
-              {active(l.href) && <span className="absolute inset-x-3 -bottom-[9px] h-[2px] rounded bg-purple" />}
+              {l.badge && <span className="ml-1.5 rounded-sm bg-accent px-1 py-px align-[2px] text-[9px] font-bold uppercase tracking-wider text-white">{l.badge}</span>}
+              {active(l.href) && <span className="absolute inset-x-3 -bottom-[9px] h-[2px] rounded bg-accent" />}
             </Link>
           ))}
         </nav>
@@ -54,6 +56,7 @@ export function Nav() {
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className={`rounded px-3 py-2 text-sm font-semibold ${active(l.href) ? "bg-panel-2 text-ink" : "text-ink-2"}`}>
               {l.label}
+              {l.badge && <span className="ml-2 rounded-sm bg-accent px-1 py-px text-[9px] font-bold uppercase tracking-wider text-white">{l.badge}</span>}
             </Link>
           ))}
         </nav>

@@ -62,7 +62,7 @@ export function Scrubber({ t, duration, lapTicks, bands, markers, buffered, onSe
         {bands.map((b, i) => (
           <div key={i} className="absolute top-[10px] h-[16px] rounded-sm" style={{ left: pct(b.from), width: `max(3px, calc(${pct(b.to)} - ${pct(b.from)}))`, background: BAND[b.kind] }} title={b.kind === "SC" ? "Safety car" : b.kind === "VSC" ? "Virtual safety car" : b.kind === "RED" ? "Red flag" : "Yellow"} />
         ))}
-        <div className="absolute left-0 top-[14px] h-[8px] rounded-l-sm bg-purple/70" style={{ width: pct(t) }} />
+        <div className="absolute left-0 top-[14px] h-[8px] rounded-l-sm bg-accent/70" style={{ width: pct(t) }} />
         {lapTicks.map((k) =>
           k.lap % every === 0 ? (
             <div key={k.lap} className="absolute top-[24px] text-[10px] text-mute" style={{ left: pct(k.t), transform: "translateX(-50%)" }}>
@@ -74,7 +74,7 @@ export function Scrubber({ t, duration, lapTicks, bands, markers, buffered, onSe
           <div key={i} className="absolute top-[4px] h-[7px] w-[3px] rounded-sm" style={{ left: pct(m.t), background: m.color || "var(--color-ink-2)" }} title={m.label} />
         ))}
         {/* playhead */}
-        <div className="absolute top-[6px] h-[24px] w-[3px] -translate-x-1/2 rounded bg-white shadow-[0_0_10px_rgba(177,92,255,0.9)]" style={{ left: pct(t) }} />
+        <div className="absolute top-[6px] h-[24px] w-[3px] -translate-x-1/2 rounded bg-white shadow-[0_0_10px_rgba(225, 6, 0,0.9)]" style={{ left: pct(t) }} />
         {hover != null && (
           <div className="pointer-events-none absolute -top-7 -translate-x-1/2 rounded bg-night px-2 py-0.5 text-[11px] font-semibold text-ink ring-1 ring-line-2" style={{ left: pct(hover) }}>
             Lap {lapAt(hover) || "–"} · {fmtClock(hover)}
