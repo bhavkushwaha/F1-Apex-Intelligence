@@ -20,9 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Nav />
         <main className="mx-auto w-full max-w-[1680px] px-3 pb-16 pt-4 sm:px-5">{children}</main>
-        <footer className="mx-auto max-w-[1680px] px-5 pb-10 text-xs text-mute">
+        <footer className="mx-auto max-w-[1680px] px-5 pb-10 text-center text-xs text-mute">
           <a className="font-semibold text-ink-2 hover:text-accent" href="https://f1apex.bhavkushwaha.com">f1apex.bhavkushwaha.com</a>
-          <span className="ml-3">An unofficial fan project, not associated with Formula 1 companies.</span>
         </footer>
       </body>
     </html>
