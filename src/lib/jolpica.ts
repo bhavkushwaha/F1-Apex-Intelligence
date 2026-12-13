@@ -58,8 +58,8 @@ async function getPage(path: string, limit: number, offset: number, ttl: number)
   const stale = await cacheGetStale<MR>("jol", url);
   if (stale) return stale;
   throw new Error(lastStatus === 403 || lastStatus === 429
-    ? "Jolpica is throttling requests for a moment (it does this after bursts). Reload in a minute."
-    : `Jolpica ${path} answered ${lastStatus || "nothing"}.`);
+    ? "Too many requests at once. Reload in a minute."
+    : `Results data answered ${lastStatus || "nothing"}.`);
 }
 
 /** One page of an Ergast-style resource. */

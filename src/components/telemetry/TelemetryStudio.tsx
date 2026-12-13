@@ -131,7 +131,7 @@ export function TelemetryStudio() {
       </div>
 
       {error && <div className="panel border-red/40 p-4 text-sm"><span className="font-semibold">Couldn&apos;t load that comparison.</span> <span className="text-ink-2">{error}</span></div>}
-      {loading && <div className="panel"><FactLoader label={loading} hint="Car data comes straight from OpenF1 the first time, then it's cached." /></div>}
+      {loading && <div className="panel"><FactLoader label={loading} /></div>}
 
       {traces && da && db && !loading && (
         <Comparison ta={traces[0]} tb={traces[1]} da={da} db={db} colorB={colorB} />

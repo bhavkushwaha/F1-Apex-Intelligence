@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const LINKS: { href: string; label: string; badge?: string }[] = [
-  { href: "/", label: "Pit wall" },
+  { href: "/pit-wall", label: "Pit wall" },
   { href: "/replay", label: "Race replay" },
   { href: "/telemetry", label: "Telemetry" },
   { href: "/standings", label: "Standings" },

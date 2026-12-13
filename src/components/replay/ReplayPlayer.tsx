@@ -292,7 +292,6 @@ export function ReplayPlayer({ sessionKey, compact = false, autoplay = false, st
           </div>
         );
       },
-      note: <>Car positions come from OpenF1&apos;s location feed (about 4 samples a second), timing from its lap and interval data. The first load of a race takes a few seconds; after that it&apos;s cached.</>,
     };
     return src;
   }, [meta, pump, compact, startLap]);

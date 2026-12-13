@@ -59,9 +59,9 @@ export function Tyre({ compound, title }: { compound?: string; title?: string })
 export function SourceError({ message }: { message: string }) {
   return (
     <div className="panel border-red/40 p-5 text-sm">
-      <p className="font-semibold text-ink">The data source didn&apos;t answer.</p>
+      <p className="font-semibold text-ink">Couldn&apos;t load this right now.</p>
       <p className="mt-1 text-ink-2">{message}</p>
-      <p className="mt-2 text-mute">Reload in a minute: the free APIs rate-limit bursts, and answers are cached once they arrive.</p>
+      <p className="mt-2 text-mute">Reload in a minute and it should be back.</p>
     </div>
   );
 }

@@ -249,3 +249,8 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+@keyframes flip {
+  from { opacity: 0; transform: perspective(600px) rotateX(-35deg); }
+  to { opacity: 1; transform: none; }
+}

@@ -46,8 +46,8 @@ export async function openf1<T = Record<string, unknown>>(
       return [];
     }
     if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      throw new Error(`OpenF1 ${resource} answered ${res.status}: ${body.slice(0, 160)}`);
+      await res.text().catch(() => "");
+      throw new Error(`Timing data (${resource}) answered ${res.status}.`);
     }
     const data = (await res.json()) as T[];
     await cacheSet("of1", url, data, ttl);
@@ -55,7 +55,7 @@ export async function openf1<T = Record<string, unknown>>(
   }
   const stale = await cacheGetStale<T[]>("of1", url);
   if (stale) return stale;
-  throw new Error(`OpenF1 ${resource} kept rate-limiting; try again in a minute.`);
+  throw new Error(`Too many requests at once. Try again in a minute.`);
 }
 
 /** Finished more than 3 hours ago: data is final and can be cached for weeks. */

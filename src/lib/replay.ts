@@ -18,7 +18,7 @@ export async function getSession(sessionKey: number) {
 /** Everything the replay needs except car positions, in one compact payload. */
 export async function getReplayMeta(sessionKey: number): Promise<ReplayMeta> {
   const session = await getSession(sessionKey);
-  if (!session) throw new Error(`Session ${sessionKey} was not found on OpenF1.`);
+  if (!session) throw new Error(`Session ${sessionKey} was not found.`);
   const ttl = ttlFor(session.date_end);
 
   const cacheKey = `meta-v3-${sessionKey}`;

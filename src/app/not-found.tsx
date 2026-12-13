@@ -6,7 +6,7 @@ export default function NotFound() {
       <div>
         <div className="display text-7xl font-bold" style={{ fontWeight: 800 }}>DNF</div>
         <p className="mt-2 text-ink-2">That page retired before the finish.</p>
-        <Link href="/" className="btn mt-5">Back to the pit wall</Link>
+        <Link href="/pit-wall" className="btn mt-5">Back to the pit wall</Link>
       </div>
     </div>
   );

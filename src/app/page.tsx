@@ -1,243 +1,210 @@
 import Link from "next/link";
-import { listSessions, listMeetings } from "@/lib/replay";
-import { driverName, getConstructorStandings, getDriverStandings, getRaceResult, getSchedule, getSeasonResults, sessionIso, type JRace } from "@/lib/f1";
-import { outlineForJolpica } from "@/lib/circuits";
+import { getChampions } from "@/lib/f1";
+import { outlineForJolpica, outlinePath } from "@/lib/circuits";
 import { teamColor } from "@/lib/teams";
-import { fmtDate } from "@/lib/format";
-import { ReplayPlayer } from "@/components/replay/ReplayPlayer";
+import { SEASON_2027 } from "@/data/season2027";
+import { LightsOutHero } from "@/components/landing/LightsOutHero";
+import { PitBoard } from "@/components/landing/PitBoard";
+import { ReactionTest } from "@/components/landing/ReactionTest";
 import { CircuitThumb } from "@/components/f1/CircuitThumb";
 import { Countdown } from "@/components/f1/Countdown";
-import { Panel, SourceError } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-async function safe<T>(p: Promise<T>): Promise<{ data: T | null; error: string | null }> {
-  try { return { data: await p, error: null }; } catch (e) { return { data: null, error: e instanceof Error ? e.message : String(e) }; }
+/** What the site does, laid out as a starting grid: the most-used tools start at the front. */
+const GRID = [
+  { href: "/replay", title: "Race replay", line: "Every car on the track map, lap by lap, with the timing tower, flags, pit stops and tyre strategy. Races from 2023 use real GPS positions; older ones are rebuilt from lap times.", art: "replay" },
+  { href: "/telemetry", title: "Telemetry", line: "Put any two drivers' laps on top of each other: speed, throttle, brake and gear, plus a map of who is quicker where.", art: "telemetry" },
+  { href: "/pit-wall", title: "Pit wall", line: "The latest race replaying on loop, the podium, both championships and the next session, all on one screen.", art: "pitwall" },
+  { href: "/standings", title: "Standings", line: "How the title fight unfolded round by round, for drivers and constructors, in any season.", art: "standings" },
+  { href: "/2027", title: "The 2027 season", line: "24 rounds, 10 sprint weekends, Portugal and Türkiye back, and a countdown to the opener.", art: "2027" },
+  { href: "/calendar", title: "Calendar", line: "Every weekend with session times in your own time zone and the circuit layout.", art: "calendar" },
+  { href: "/drivers", title: "Drivers", line: "Career pages: wins, poles, podiums and points, season by season.", art: "drivers" },
+  { href: "/history", title: "History", line: "Every champion since 1950 and the all-time boards for wins, poles and titles.", art: "history" },
+] as const;
+
+const CLASSICS = [
+  { href: "/replay/classic/2021/22", year: 2021, name: "Abu Dhabi", circuit: "yas_marina", line: "Level on points before the last race. Decided on the final lap." },
+  { href: "/replay/classic/2008/18", year: 2008, name: "Brazil", circuit: "interlagos", line: "A title won by one point, in the last corners of the season." },
+  { href: "/replay/classic/2012/20", year: 2012, name: "Brazil", circuit: "interlagos", line: "A first-lap spin to last place, and a third title anyway." },
+  { href: "/replay/classic/2010/19", year: 2010, name: "Abu Dhabi", circuit: "yas_marina", line: "Four drivers arrived with a shot at the title. The outsider took it." },
+] as const;
+
+function Art({ kind }: { kind: (typeof GRID)[number]["art"] }) {
+  const c = "var(--color-accent)";
+  switch (kind) {
+    case "replay": {
+      const o = outlineForJolpica("monza");
+      return (
+        <svg viewBox="-40 -40 1080 1080" className="h-full w-full" aria-hidden>
+          <path d={outlinePath(o)} fill="none" stroke="#2c2c33" strokeWidth={40} strokeLinejoin="round" />
+          {o && [0.08, 0.11, 0.3, 0.52, 0.55, 0.8].map((f, k) => {
+            const p = o.points[Math.floor(f * (o.points.length - 1))];
+            return <circle key={k} cx={p[0]} cy={p[1]} r={34} fill={k === 0 ? c : ["#ff8000", "#27f4d2", "#3671c6", "#ffffff", "#e8002d"][k - 1]} />;
+          })}
+        </svg>
+      );
+    }
+    case "telemetry":
+      return (
+        <svg viewBox="0 0 200 100" className="h-full w-full" aria-hidden preserveAspectRatio="none">
+          <polyline points="0,80 20,30 45,28 55,70 70,72 90,25 120,22 130,60 150,62 175,20 200,18" fill="none" stroke={c} strokeWidth={2.5} />
+          <polyline points="0,82 20,34 45,30 57,74 72,70 90,30 120,26 128,66 150,58 175,24 200,22" fill="none" stroke="#ffffff" strokeOpacity={0.7} strokeWidth={2} strokeDasharray="4 3" />
+        </svg>
+      );
+    case "pitwall":
+      return (
+        <svg viewBox="0 0 200 100" className="h-full w-full" aria-hidden>
+          {[0, 1, 2, 3, 4, 5].map((k) => (
+            <g key={k}>
+              <rect x={10} y={8 + k * 15} width={4} height={11} fill={["#ff8000", "#27f4d2", "#3671c6", "#e8002d", "#ff8000", "#229971"][k]} />
+              <rect x={20} y={10 + k * 15} width={40} height={7} rx={1} fill="#2c2c33" />
+              <rect x={120 + k * 6} y={10 + k * 15} width={60 - k * 6} height={7} rx={1} fill={k === 0 ? c : "#232329"} />
+            </g>
+          ))}
+        </svg>
+      );
+    case "standings":
+      return (
+        <svg viewBox="0 0 200 100" className="h-full w-full" aria-hidden preserveAspectRatio="none">
+          <polyline points="0,95 40,75 80,60 120,38 160,22 200,8" fill="none" stroke={c} strokeWidth={2.5} />
+          <polyline points="0,95 40,70 80,58 120,46 160,36 200,26" fill="none" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={2} />
+          <polyline points="0,95 40,82 80,72 120,64 160,54 200,46" fill="none" stroke="#ffffff" strokeOpacity={0.25} strokeWidth={2} />
+        </svg>
+      );
+    case "2027":
+      return <span className="display text-6xl font-extrabold text-accent" style={{ fontWeight: 800 }}>27</span>;
+    case "calendar":
+      return (
+        <svg viewBox="0 0 200 100" className="h-full w-full" aria-hidden>
+          {Array.from({ length: 24 }, (_, k) => (
+            <circle key={k} cx={14 + (k % 8) * 24.5} cy={22 + Math.floor(k / 8) * 28} r={7} fill={k === 0 ? c : SEASON_2027.rounds[k]?.sprint ? "#5a5a63" : "#2c2c33"} />
+          ))}
+        </svg>
+      );
+    case "drivers":
+      return <span className="display text-6xl font-extrabold text-ink" style={{ fontWeight: 800 }}>#1</span>;
+    case "history":
+      return <span className="display text-5xl font-extrabold text-ink" style={{ fontWeight: 800 }}>1950</span>;
+  }
 }
 
-async function latestRace() {
-  const year = new Date().getUTCFullYear();
-  for (const y of [year, year - 1]) {
-    const sessions = (await listSessions(y)).filter((s) => s.session_name === "Race");
-    const last = sessions.sort((a, b) => (a.date_start < b.date_start ? 1 : -1))[0];
-    if (last) {
-      const meeting = (await listMeetings(y)).find((m) => m.meeting_key === last.meeting_key);
-      return { ...last, meeting_name: meeting?.meeting_name || last.country_name };
-    }
-  }
-  return null;
-}
-
-export default async function Home() {
-  const year = new Date().getUTCFullYear();
-  const [latest, last, drivers, teams, schedule, season] = await Promise.all([
-    safe(latestRace()),
-    safe(getRaceResult("current", "last")),
-    safe(getDriverStandings("current")),
-    safe(getConstructorStandings("current")),
-    safe(getSchedule("current")),
-    safe(getSeasonResults("current")),
-  ]);
-
-  const now = Date.now();
-  const upcoming = (schedule.data || []).find((r) => new Date(sessionIso(r) || r.date).getTime() > now);
-  const races = schedule.data || [];
-  const done = races.filter((r) => new Date(sessionIso(r) || r.date).getTime() < now).length;
-  const leader = drivers.data?.standings[0];
-  const seasonYear = races[0]?.season || String(year);
-
-  // wins and podiums this season
-  const tally = new Map<string, { name: string; color: string; wins: number; podiums: number }>();
-  for (const race of season.data || []) {
-    for (const r of race.Results || []) {
-      const pos = Number(r.position);
-      if (pos > 3) continue;
-      const key = r.Driver.driverId;
-      const cur = tally.get(key) || { name: r.Driver.familyName, color: `#${teamColor(r.Constructor.constructorId)}`, wins: 0, podiums: 0 };
-      cur.podiums++;
-      if (pos === 1) cur.wins++;
-      tally.set(key, cur);
-    }
-  }
-  const winners = [...tally.values()].filter((x) => x.podiums).sort((a, b) => b.wins - a.wins || b.podiums - a.podiums).slice(0, 8);
-  const maxPod = Math.max(1, ...winners.map((w) => w.podiums));
+export default async function Landing() {
+  const silverstone = outlinePath(outlineForJolpica("silverstone"));
+  let champ: { season: number; driver: string; team: string; color: string } | null = null;
+  try {
+    const all = await getChampions();
+    const c = [...all].reverse().find((x) => !x.live);
+    if (c) champ = { season: c.season, driver: c.driver, team: c.team, color: `#${teamColor(c.constructorId)}` };
+  } catch { /* the strip still works without it */ }
+  const s27 = SEASON_2027;
 
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-4 2xl:grid-cols-[1fr_400px]">
-        <section aria-label="Latest race replay">
-          {latest.data ? (
-            <>
-              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-sm text-ink-2">
-                  The latest race, replayed on real car positions. <Link href={`/replay/${latest.data.session_key}`} className="font-semibold text-accent hover:underline">Open the full replay</Link>
-                </p>
-              </div>
-              <ReplayPlayer sessionKey={latest.data.session_key} compact autoplay />
-            </>
-          ) : (
-            <SourceError message={latest.error || "No recent race found on OpenF1."} />
-          )}
-        </section>
+    <div className="-mt-4 overflow-x-clip">
+      <LightsOutHero track={silverstone} trackName="Silverstone" />
 
-        <div className="grid content-start gap-4 sm:grid-cols-2 2xl:grid-cols-1">
-          <Panel title={last.data ? `${last.data.raceName}, podium` : "Last race"} right={last.data && <Link className="text-xs text-accent hover:underline" href={`/race/${last.data.season}/${last.data.round}`}>Full result</Link>}>
-            {last.data ? <Podium race={last.data} /> : <div className="p-4"><SourceError message={last.error || ""} /></div>}
-          </Panel>
-
-          <Panel title={`${seasonYear} drivers' championship`} right={<Link className="text-xs text-accent hover:underline" href="/standings">Standings</Link>}>
-            {drivers.data ? (
-              <table className="tbl">
-                <tbody>
-                  {drivers.data.standings.slice(0, 8).map((s, i) => {
-                    const gap = Number(leader?.points || 0) - Number(s.points);
-                    return (
-                      <tr key={s.Driver.driverId}>
-                        <td className="display w-8 text-lg font-bold text-ink-2" style={{ fontWeight: 700 }}>{s.position || s.positionText}</td>
-                        <td>
-                          <Link href={`/drivers/${s.Driver.driverId}`} className="inline-flex items-center gap-2 hover:underline">
-                            <span className="stripe" style={{ background: `#${teamColor(s.Constructors[0]?.constructorId)}` }} />
-                            <span className="font-semibold">{driverName(s.Driver)}</span>
-                          </Link>
-                        </td>
-                        <td className="r num font-semibold">{s.points}</td>
-                        <td className="r num w-14 text-xs text-mute">{i === 0 ? "" : `−${gap}`}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            ) : <div className="p-4"><SourceError message={drivers.error || ""} /></div>}
-          </Panel>
-        </div>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Panel title={upcoming ? "Next race" : `${seasonYear} season`}>
-          {upcoming ? (
-            <div className="flex items-center gap-4 p-4">
-              <CircuitThumb outline={outlineForJolpica(upcoming.Circuit.circuitId)} size={96} color="var(--color-accent)" />
-              <div className="min-w-0">
-                <div className="text-xs text-mute">Round {upcoming.round} · {fmtDate(upcoming.date)}</div>
-                <div className="display truncate text-3xl font-bold" style={{ fontWeight: 700 }}>{upcoming.raceName}</div>
-                <div className="truncate text-sm text-ink-2">{upcoming.Circuit.circuitName}</div>
-                <Countdown iso={sessionIso(upcoming)!} className="mt-2" />
-              </div>
-            </div>
-          ) : schedule.error ? (
-            <div className="p-4"><SourceError message={schedule.error} /></div>
-          ) : (
-            <div className="p-4">
-              <div className="text-sm text-ink-2">All {races.length} rounds are done.</div>
-              {leader && (
-                <div className="mt-3 flex items-center gap-3">
-                  <span className="stripe" style={{ background: `#${teamColor(leader.Constructors[0]?.constructorId)}`, height: 44, width: 4 }} />
-                  <div>
-                    <div className="text-xs text-mute">World champion</div>
-                    <div className="display text-3xl font-bold" style={{ fontWeight: 700 }}>{driverName(leader.Driver)}</div>
-                    <div className="text-sm text-ink-2">{leader.points} points, {leader.wins} wins, {leader.Constructors[0]?.name}</div>
-                  </div>
-                </div>
-              )}
-              {teams.data?.standings[0] && (
-                <div className="mt-3 text-sm text-ink-2">Constructors&apos; title: <span className="font-semibold text-ink">{teams.data.standings[0].Constructor.name}</span> with {teams.data.standings[0].points} points.</div>
-              )}
-              <Link href="/calendar" className="mt-3 inline-block text-sm font-semibold text-accent hover:underline">See the calendar</Link>
-            </div>
-          )}
-          {races.length > 0 && (
-            <div className="px-4 pb-4">
-              <div className="mb-1 flex justify-between text-xs text-mute"><span>Season progress</span><span className="num">{done} of {races.length}</span></div>
-              <div className="flex gap-[2px]">
-                {races.map((r) => (
-                  <Link key={r.round} href={`/race/${r.season}/${r.round}`} title={r.raceName} className="h-2 flex-1 rounded-[1px]" style={{ background: Number(r.round) <= done ? "var(--color-accent)" : "var(--color-line-2)" }} />
-                ))}
-              </div>
-            </div>
-          )}
-        </Panel>
-
-        <Panel title="Wins and podiums this season" className="lg:col-span-1">
-          <div className="grid gap-2 p-4">
-            {winners.length === 0 && <p className="text-sm text-mute">No races yet this season.</p>}
-            {winners.map((w) => (
-              <div key={w.name} className="grid grid-cols-[88px_1fr_54px] items-center gap-2 text-sm">
-                <span className="truncate font-semibold">{w.name}</span>
-                <div className="relative h-4">
-                  <div className="absolute inset-y-0 left-0 rounded-sm opacity-35" style={{ width: `${(w.podiums / maxPod) * 100}%`, background: w.color }} />
-                  <div className="absolute inset-y-0 left-0 rounded-sm" style={{ width: `${(w.wins / maxPod) * 100}%`, background: w.color }} />
-                </div>
-                <span className="num text-right text-xs text-ink-2">{w.wins}W · {w.podiums}P</span>
-              </div>
-            ))}
-            {winners.length > 0 && <p className="mt-1 text-[11px] text-mute">Solid bar: wins. Faded bar: podiums.</p>}
-          </div>
-        </Panel>
-
-        <Panel title="Constructors" right={<Link className="text-xs text-accent hover:underline" href="/standings#constructors">All teams</Link>}>
-          {teams.data ? (
-            <div className="grid gap-1.5 p-4">
-              {teams.data.standings.slice(0, 10).map((s) => {
-                const max = Number(teams.data!.standings[0]?.points || 1);
-                const c = `#${teamColor(s.Constructor.constructorId)}`;
-                return (
-                  <div key={s.Constructor.constructorId} className="grid grid-cols-[110px_1fr_42px] items-center gap-2 text-sm">
-                    <span className="truncate font-semibold">{s.Constructor.name}</span>
-                    <div className="h-3 rounded-sm bg-panel-2"><div className="h-3 rounded-sm" style={{ width: `${(Number(s.points) / max) * 100}%`, background: c }} /></div>
-                    <span className="num text-right text-xs text-ink-2">{s.points}</span>
-                  </div>
-                );
-              })}
-            </div>
-          ) : <div className="p-4"><SourceError message={teams.error || ""} /></div>}
-        </Panel>
-      </div>
-
-      <section>
-        <div className="mb-2 flex items-baseline justify-between">
-          <h2 className="display text-2xl font-semibold">Jump into</h2>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { href: "/replay", t: "Replay any race", d: "Real car positions since 2023, lap-time rebuilds back to 1996." },
-            { href: "/telemetry", t: "Compare two laps", d: "Speed, throttle, braking and gears, corner by corner." },
-            { href: "/standings", t: "Title fight, round by round", d: "Points progression for any season since 1950." },
-            { href: "/history", t: "Every champion", d: "Seventy-plus years of titles, wins and poles." },
-          ].map((x) => (
-            <Link key={x.href} href={x.href} className="panel group p-4 transition-colors hover:border-accent/60">
-              <div className="font-semibold group-hover:text-accent">{x.t}</div>
-              <p className="mt-1 text-sm text-ink-2">{x.d}</p>
+      {/* live strip */}
+      <section aria-label="Right now" className="-mx-3 grid border-b border-line bg-night sm:-mx-5 md:grid-cols-3">
+        <div className="border-b border-line px-5 py-6 md:border-b-0 md:border-r sm:px-8 lg:px-12">
+          <p className="text-xs font-semibold text-mute">Reigning world champion</p>
+          {champ ? (
+            <Link href="/history" className="mt-2 flex items-center gap-3 hover:opacity-90">
+              <span className="h-10 w-1.5 rounded" style={{ background: champ.color }} />
+              <span>
+                <span className="display block text-3xl font-bold" style={{ fontWeight: 700 }}>{champ.driver}</span>
+                <span className="text-sm text-ink-2">{champ.team}, {champ.season}</span>
+              </span>
             </Link>
-          ))}
+          ) : (
+            <p className="mt-2 text-sm text-ink-2">Couldn&apos;t reach the results service. See every champion in <Link href="/history" className="text-accent underline">History</Link>.</p>
+          )}
+        </div>
+        <div className="border-b border-line px-5 py-6 md:border-b-0 md:border-r sm:px-8">
+          <p className="text-xs font-semibold text-mute">Next time cars run</p>
+          <p className="display mt-2 text-3xl font-bold" style={{ fontWeight: 700 }}>Pre-season testing, Bahrain</p>
+          <Countdown iso={`${s27.testing.from}T07:00:00Z`} caption="until the 2027 cars hit the track" className="mt-2" />
+        </div>
+        <div className="px-5 py-6 sm:px-8">
+          <p className="text-xs font-semibold text-mute">Then the season opens</p>
+          <p className="display mt-2 text-3xl font-bold" style={{ fontWeight: 700 }}>{s27.rounds[0].name}</p>
+          <p className="mt-1 text-sm text-ink-2">Round 1 of {s27.rounds.length}, race day {new Date(`${s27.rounds[0].race}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. <Link href="/2027" className="font-semibold text-accent hover:underline">See the 2027 calendar</Link></p>
         </div>
       </section>
-    </div>
-  );
-}
 
-function Podium({ race }: { race: JRace }) {
-  const top = (race.Results || []).slice(0, 3);
-  const order = [top[1], top[0], top[2]].filter(Boolean);
-  const heights = { 1: 92, 2: 70, 3: 56 } as Record<number, number>;
-  return (
-    <div className="p-4">
-      <div className="text-xs text-mute">{fmtDate(race.date)} · {race.Circuit.circuitName}</div>
-      <div className="mt-3 grid grid-cols-3 items-end gap-2">
-        {order.map((r) => {
-          const pos = Number(r.position);
-          const c = `#${teamColor(r.Constructor.constructorId)}`;
-          return (
-            <div key={r.Driver.driverId} className="text-center">
-              <Link href={`/drivers/${r.Driver.driverId}`} className="block truncate text-sm font-bold hover:underline">{r.Driver.familyName}</Link>
-              <div className="truncate text-[11px] text-mute">{r.Constructor.name}</div>
-              <div className="mt-1.5 grid place-items-center rounded-t" style={{ height: heights[pos], background: `linear-gradient(180deg, ${c}55, ${c}14)`, borderTop: `3px solid ${c}` }}>
-                <span className="display text-4xl font-bold" style={{ fontWeight: 800 }}>{pos}</span>
-              </div>
-              <div className="num mt-1 text-[11px] text-ink-2">{pos === 1 ? r.Time?.time : r.Time?.time || r.status}</div>
-            </div>
-          );
-        })}
-      </div>
+      {/* the starting grid */}
+      <section className="mx-auto max-w-6xl px-1 py-20" aria-labelledby="grid-h">
+        <h2 id="grid-h" className="display text-4xl font-extrabold uppercase sm:text-5xl lg:text-6xl" style={{ fontWeight: 800 }}>Take your grid slot</h2>
+        <p className="mt-3 max-w-[60ch] text-ink-2">Everything on Apex, lined up like a starting grid. The tools fans use most start at the front.</p>
+        <ol className="mt-12 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          {GRID.map((g, k) => (
+            <li key={g.href} className={k % 2 ? "lg:translate-y-20" : ""}>
+              <Link href={g.href} className="group relative block pl-5 pt-5">
+                {/* painted grid box: a white line in front and down one side */}
+                <span className="absolute left-0 top-0 h-[3px] w-28 bg-white/80 transition-colors group-hover:bg-accent" aria-hidden />
+                <span className="absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-white/80 to-transparent transition-colors group-hover:from-accent" aria-hidden />
+                <div className="flex items-start gap-5">
+                  <div className="min-w-0 flex-1">
+                    <p className="display text-sm font-bold text-accent">P{k + 1}</p>
+                    <h3 className="display mt-1 text-3xl font-bold group-hover:text-white" style={{ fontWeight: 700 }}>{g.title}</h3>
+                    <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-ink-2">{g.line}</p>
+                  </div>
+                  <div className="hidden h-24 w-32 shrink-0 place-items-center sm:grid rounded border border-line bg-panel p-2 transition-colors group-hover:border-accent/60">
+                    <Art kind={g.art} />
+                  </div>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <div className="h-20 max-lg:hidden" />
+      </section>
+
+      {/* classic races */}
+      <section className="-mx-3 border-y border-line bg-night px-3 py-20 sm:-mx-5 sm:px-5" aria-labelledby="classics-h">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="classics-h" className="display text-4xl font-extrabold uppercase sm:text-5xl lg:text-6xl" style={{ fontWeight: 800 }}>Rewatch a title decider</h2>
+          <p className="mt-3 max-w-[60ch] text-ink-2">Four last-race finishes, replayed lap by lap from the official timing.</p>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {CLASSICS.map((r) => (
+              <Link key={r.href} href={r.href} className="group flex flex-col bg-bg p-5 transition-colors hover:bg-panel">
+                <div className="flex items-center justify-between">
+                  <span className="display text-5xl font-extrabold text-ink group-hover:text-accent" style={{ fontWeight: 800 }}>{r.year}</span>
+                  <CircuitThumb outline={outlineForJolpica(r.circuit)} size={54} color="#5a5a63" />
+                </div>
+                <p className="mt-3 font-semibold">{r.name} Grand Prix</p>
+                <p className="mt-1 flex-1 text-sm text-ink-2">{r.line}</p>
+                <p className="mt-4 text-sm font-semibold text-accent">Play the replay</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* reaction test */}
+      <section className="mx-auto grid max-w-6xl items-center gap-10 pt-24 lg:grid-cols-[1fr_1.2fr]" aria-labelledby="react-h">
+        <div>
+          <h2 id="react-h" className="display text-4xl font-extrabold uppercase sm:text-5xl lg:text-6xl" style={{ fontWeight: 800 }}>Beat the lights</h2>
+          <p className="mt-3 max-w-[46ch] text-ink-2">Five red lights, a random pause, then lights out. F1 drivers react in about two tenths of a second. Go before the lights are out and it&apos;s a jump start.</p>
+        </div>
+        <ReactionTest />
+      </section>
+
+      {/* fun facts */}
+      <section className="mx-auto max-w-6xl py-24" aria-labelledby="facts-h">
+        <h2 id="facts-h" className="display text-center text-4xl font-extrabold uppercase sm:text-5xl lg:text-6xl" style={{ fontWeight: 800 }}>Message from the pit wall</h2>
+        <p className="mx-auto mt-3 mb-16 max-w-[52ch] text-center text-ink-2">Teams hang a board over the wall to tell drivers what they need to know. Ours has F1 trivia.</p>
+        <PitBoard />
+      </section>
+
+      {/* sign-off */}
+      <section className="-mx-3 border-t border-line px-3 py-16 text-center sm:-mx-5 sm:px-5">
+        <p className="display text-4xl font-extrabold uppercase sm:text-5xl" style={{ fontWeight: 800 }}>The pit wall is open</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href="/pit-wall" className="btn h-11 px-5 text-base">Open the pit wall</Link>
+          <Link href="/replay" className="btn h-11 border border-line-2 bg-transparent px-5 text-base hover:border-ink-2">Pick a race to replay</Link>
+        </div>
+        <p className="mt-6 text-xs text-mute">Free, no sign-up.</p>
+      </section>
     </div>
   );
 }

@@ -131,10 +131,7 @@ export default async function Season2027() {
       </Panel>
 
       <p className="text-xs text-mute">
-        Calendar and line-ups as announced in late 2026; they can still change. Sources:{" "}
-        {s.sources.map((x, i) => (
-          <span key={x.href}>{i ? ", " : ""}<a href={x.href} target="_blank" rel="noreferrer" className="underline decoration-line-2 hover:text-ink-2">{x.label}</a></span>
-        ))}.
+        Calendar and line-ups as announced in late 2026; they can still change.
       </p>
     </div>
   );
