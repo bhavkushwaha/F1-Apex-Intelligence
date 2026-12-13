@@ -17,7 +17,7 @@ export function parseLap(text?: string | null): number | null {
 export function fmtGap(gap?: number | string | null): string {
   if (gap == null) return "";
   if (typeof gap === "string") return gap;
-  if (!Number.isFinite(gap)) return "";
+  if (!Number.isFinite(gap) || gap < 0) return "";
   return `+${gap.toFixed(gap < 10 ? 3 : 1)}`;
 }
 

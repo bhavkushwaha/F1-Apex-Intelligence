@@ -126,7 +126,7 @@ export function ReplayShell({ source, compact = false, autoplay = false }: { sou
     <div className="grid gap-3">
       {/* header strip */}
       <div className="panel flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-full sm:basis-auto">
           <div className="truncate text-xs text-mute">{source.subtitle}</div>
           <h2 className="display truncate text-2xl font-bold sm:text-3xl" style={{ fontWeight: 700 }}>{source.title}</h2>
         </div>
@@ -144,7 +144,7 @@ export function ReplayShell({ source, compact = false, autoplay = false }: { sou
 
       <div className={`grid gap-3 ${compact ? "lg:grid-cols-[1fr_300px]" : "xl:grid-cols-[1fr_360px]"}`}>
         {/* map */}
-        <div className={`panel relative overflow-hidden ${compact ? "h-[380px] sm:h-[460px]" : "h-[440px] sm:h-[560px] xl:h-[640px]"}`}>
+        <div className={`panel relative overflow-hidden ${compact ? "h-[300px] sm:h-[460px]" : "h-[320px] sm:h-[560px] xl:h-[640px]"}`}>
           <div className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(169,180,200,0.12) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
           <TrackCanvas
             outline={source.outline}

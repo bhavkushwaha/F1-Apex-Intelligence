@@ -58,7 +58,7 @@ export default async function History() {
       <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
         <Board title="Most drivers' titles" rows={top(titles, 10)} />
         <Board title="Most race wins" rows={top(wins)} note={wins.size ? undefined : pending} />
-        <Board title="Most pole positions" rows={top(poles)} note={poles.size ? "Counts qualifying P1 where the archive records it." : pending} />
+        <Board title="Most qualifying P1s" rows={top(poles)} note={poles.size ? "Fastest in qualifying, as recorded in the archive (can differ from official pole counts)." : pending} />
         <Board title="Most constructors' titles" rows={top(teamTitles, 10)} />
       </div>
 

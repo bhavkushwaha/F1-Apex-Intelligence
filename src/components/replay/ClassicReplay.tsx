@@ -118,8 +118,11 @@ export function ClassicReplay({ data }: { data: ClassicData }) {
       for (const r of rows) {
         if (r.status === "DNF") continue;
         const d = data.drivers[r.n];
+        // line up on a staggered grid behind the start, closing up over the first lap
         const p = progress(d.id, t);
-        const [x, y] = pointAtFraction(data.outline, arc, p);
+        const slot = d.grid > 0 ? d.grid - 1 : data.drivers.length;
+        const shown = p - slot * 0.0045 * Math.max(0, 1 - p);
+        const [x, y] = pointAtFraction(data.outline, arc, shown);
         cars.push({ n: r.n, code: d.code, color: d.color, x, y, dim: r.status === "PIT" || r.status === "FIN" });
       }
       return cars;
