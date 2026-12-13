@@ -1,5 +1,6 @@
 import "server-only";
-import { jolpica, jolpicaRaces, JTTL, ttlForSeason } from "./jolpica";
+import { currentYear, jolpica, jolpicaRaces, JTTL, ttlForSeason } from "./jolpica";
+import CHAMPIONS from "@/data/champions.json";
 
 export type JDriver = {
   driverId: string; permanentNumber?: string; code?: string; url?: string;
@@ -109,15 +110,41 @@ export async function getLaps(season: number | string, round: number | string) {
   return [...merged.values()].sort((a, b) => a.number - b.number);
 }
 
-export async function getChampions() {
-  const [d, c] = await Promise.all([
-    jolpica<StandingsTable<{ DriverStandings: JDriverStanding[] }>>("driverstandings/1/", JTTL.current),
-    jolpica<StandingsTable<{ ConstructorStandings: JConstructorStanding[] }>>("constructorstandings/1/", JTTL.current),
-  ]);
-  return {
-    drivers: d.StandingsTable.StandingsLists.map((l) => ({ season: l.season, round: l.round, s: l.DriverStandings[0] })),
-    constructors: c.StandingsTable.StandingsLists.map((l) => ({ season: l.season, s: l.ConstructorStandings[0] })),
-  };
+export type Champion = {
+  season: number; driverId: string; driver: string; constructorId: string; team: string;
+  constructorsChampion: { constructorId: string; name: string } | null;
+  points?: string; wins?: string; live?: { round: number; of: number };
+};
+
+/**
+ * Champions. Jolpica can't list standings across seasons in one call, so finished seasons
+ * come from a bundled list and only seasons after it are fetched live.
+ */
+export async function getChampions(): Promise<Champion[]> {
+  const out: Champion[] = (CHAMPIONS as Champion[]).map((c) => ({ ...c }));
+  const last = out[out.length - 1]?.season ?? 2025;
+  for (let season = last + 1; season <= currentYear(); season++) {
+    try {
+      const [d, c, sched] = await Promise.all([getDriverStandings(season), getConstructorStandings(season), getSchedule(season)]);
+      const top = d.standings[0];
+      if (!top) continue;
+      const round = Number(d.round || 0);
+      out.push({
+        season,
+        driverId: top.Driver.driverId,
+        driver: driverName(top.Driver),
+        constructorId: top.Constructors[0]?.constructorId || "",
+        team: top.Constructors[0]?.name || "",
+        constructorsChampion: c.standings[0] ? { constructorId: c.standings[0].Constructor.constructorId, name: c.standings[0].Constructor.name } : null,
+        points: top.points,
+        wins: top.wins,
+        live: round < sched.length ? { round, of: sched.length } : undefined,
+      });
+    } catch {
+      /* the live season is optional */
+    }
+  }
+  return out;
 }
 
 /** Every race winner since 1950 (about a dozen pages, cached for a day). */
@@ -135,14 +162,8 @@ export async function getDriver(driverId: string): Promise<JDriver | null> {
 }
 
 export async function getDriverCareer(driverId: string) {
-  const [results, standings] = await Promise.all([
-    jolpicaRaces<JRace>(`drivers/${driverId}/results/`, "Results", JTTL.current),
-    jolpica<StandingsTable<{ DriverStandings: JDriverStanding[] }>>(`drivers/${driverId}/driverstandings/`, JTTL.current),
-  ]);
-  return {
-    results,
-    seasons: standings.StandingsTable.StandingsLists.map((l) => ({ season: l.season, round: l.round, s: l.DriverStandings[0] })),
-  };
+  const results = await jolpicaRaces<JRace>(`drivers/${driverId}/results/`, "Results", JTTL.current);
+  return { results };
 }
 
 export async function getSeasons() {

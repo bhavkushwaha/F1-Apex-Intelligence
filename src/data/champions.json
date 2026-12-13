@@ -1,0 +1,814 @@
+[
+{
+"season": 1950,
+"driverId": "farina",
+"driver": "Nino Farina",
+"constructorId": "alfa",
+"team": "Alfa Romeo",
+"constructorsChampion": null
+},
+{
+"season": 1951,
+"driverId": "fangio",
+"driver": "Juan Manuel Fangio",
+"constructorId": "alfa",
+"team": "Alfa Romeo",
+"constructorsChampion": null
+},
+{
+"season": 1952,
+"driverId": "ascari",
+"driver": "Alberto Ascari",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": null
+},
+{
+"season": 1953,
+"driverId": "ascari",
+"driver": "Alberto Ascari",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": null
+},
+{
+"season": 1954,
+"driverId": "fangio",
+"driver": "Juan Manuel Fangio",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": null
+},
+{
+"season": 1955,
+"driverId": "fangio",
+"driver": "Juan Manuel Fangio",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": null
+},
+{
+"season": 1956,
+"driverId": "fangio",
+"driver": "Juan Manuel Fangio",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": null
+},
+{
+"season": 1957,
+"driverId": "fangio",
+"driver": "Juan Manuel Fangio",
+"constructorId": "maserati",
+"team": "Maserati",
+"constructorsChampion": null
+},
+{
+"season": 1958,
+"driverId": "hawthorn",
+"driver": "Mike Hawthorn",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "vanwall",
+"name": "Vanwall"
+}
+},
+{
+"season": 1959,
+"driverId": "jack_brabham",
+"driver": "Jack Brabham",
+"constructorId": "cooper",
+"team": "Cooper",
+"constructorsChampion": {
+"constructorId": "cooper",
+"name": "Cooper"
+}
+},
+{
+"season": 1960,
+"driverId": "jack_brabham",
+"driver": "Jack Brabham",
+"constructorId": "cooper",
+"team": "Cooper",
+"constructorsChampion": {
+"constructorId": "cooper",
+"name": "Cooper"
+}
+},
+{
+"season": 1961,
+"driverId": "phil_hill",
+"driver": "Phil Hill",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1962,
+"driverId": "hill",
+"driver": "Graham Hill",
+"constructorId": "brm",
+"team": "BRM",
+"constructorsChampion": {
+"constructorId": "brm",
+"name": "BRM"
+}
+},
+{
+"season": 1963,
+"driverId": "clark",
+"driver": "Jim Clark",
+"constructorId": "team_lotus",
+"team": "Lotus",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1964,
+"driverId": "surtees",
+"driver": "John Surtees",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1965,
+"driverId": "clark",
+"driver": "Jim Clark",
+"constructorId": "team_lotus",
+"team": "Lotus",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1966,
+"driverId": "jack_brabham",
+"driver": "Jack Brabham",
+"constructorId": "brabham",
+"team": "Brabham",
+"constructorsChampion": {
+"constructorId": "brabham",
+"name": "Brabham"
+}
+},
+{
+"season": 1967,
+"driverId": "hulme",
+"driver": "Denny Hulme",
+"constructorId": "brabham",
+"team": "Brabham",
+"constructorsChampion": {
+"constructorId": "brabham",
+"name": "Brabham"
+}
+},
+{
+"season": 1968,
+"driverId": "hill",
+"driver": "Graham Hill",
+"constructorId": "team_lotus",
+"team": "Lotus",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1969,
+"driverId": "stewart",
+"driver": "Jackie Stewart",
+"constructorId": "matra",
+"team": "Matra",
+"constructorsChampion": {
+"constructorId": "matra",
+"name": "Matra"
+}
+},
+{
+"season": 1970,
+"driverId": "rindt",
+"driver": "Jochen Rindt",
+"constructorId": "team_lotus",
+"team": "Lotus",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1971,
+"driverId": "stewart",
+"driver": "Jackie Stewart",
+"constructorId": "tyrrell",
+"team": "Tyrrell",
+"constructorsChampion": {
+"constructorId": "tyrrell",
+"name": "Tyrrell"
+}
+},
+{
+"season": 1972,
+"driverId": "fittipaldi",
+"driver": "Emerson Fittipaldi",
+"constructorId": "team_lotus",
+"team": "Lotus",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1973,
+"driverId": "stewart",
+"driver": "Jackie Stewart",
+"constructorId": "tyrrell",
+"team": "Tyrrell",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1974,
+"driverId": "fittipaldi",
+"driver": "Emerson Fittipaldi",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1975,
+"driverId": "lauda",
+"driver": "Niki Lauda",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1976,
+"driverId": "hunt",
+"driver": "James Hunt",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1977,
+"driverId": "lauda",
+"driver": "Niki Lauda",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1978,
+"driverId": "mario_andretti",
+"driver": "Mario Andretti",
+"constructorId": "team_lotus",
+"team": "Lotus",
+"constructorsChampion": {
+"constructorId": "team_lotus",
+"name": "Lotus"
+}
+},
+{
+"season": 1979,
+"driverId": "scheckter",
+"driver": "Jody Scheckter",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1980,
+"driverId": "jones",
+"driver": "Alan Jones",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1981,
+"driverId": "piquet",
+"driver": "Nelson Piquet",
+"constructorId": "brabham",
+"team": "Brabham",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1982,
+"driverId": "keke_rosberg",
+"driver": "Keke Rosberg",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1983,
+"driverId": "piquet",
+"driver": "Nelson Piquet",
+"constructorId": "brabham",
+"team": "Brabham",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 1984,
+"driverId": "lauda",
+"driver": "Niki Lauda",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1985,
+"driverId": "prost",
+"driver": "Alain Prost",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1986,
+"driverId": "prost",
+"driver": "Alain Prost",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1987,
+"driverId": "piquet",
+"driver": "Nelson Piquet",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1988,
+"driverId": "senna",
+"driver": "Ayrton Senna",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1989,
+"driverId": "prost",
+"driver": "Alain Prost",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1990,
+"driverId": "senna",
+"driver": "Ayrton Senna",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1991,
+"driverId": "senna",
+"driver": "Ayrton Senna",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1992,
+"driverId": "mansell",
+"driver": "Nigel Mansell",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1993,
+"driverId": "prost",
+"driver": "Alain Prost",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1994,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "benetton",
+"team": "Benetton",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1995,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "benetton",
+"team": "Benetton",
+"constructorsChampion": {
+"constructorId": "benetton",
+"name": "Benetton"
+}
+},
+{
+"season": 1996,
+"driverId": "damon_hill",
+"driver": "Damon Hill",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1997,
+"driverId": "villeneuve",
+"driver": "Jacques Villeneuve",
+"constructorId": "williams",
+"team": "Williams",
+"constructorsChampion": {
+"constructorId": "williams",
+"name": "Williams"
+}
+},
+{
+"season": 1998,
+"driverId": "hakkinen",
+"driver": "Mika Häkkinen",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 1999,
+"driverId": "hakkinen",
+"driver": "Mika Häkkinen",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2000,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2001,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2002,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2003,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2004,
+"driverId": "michael_schumacher",
+"driver": "Michael Schumacher",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2005,
+"driverId": "alonso",
+"driver": "Fernando Alonso",
+"constructorId": "renault",
+"team": "Renault",
+"constructorsChampion": {
+"constructorId": "renault",
+"name": "Renault"
+}
+},
+{
+"season": 2006,
+"driverId": "alonso",
+"driver": "Fernando Alonso",
+"constructorId": "renault",
+"team": "Renault",
+"constructorsChampion": {
+"constructorId": "renault",
+"name": "Renault"
+}
+},
+{
+"season": 2007,
+"driverId": "raikkonen",
+"driver": "Kimi Räikkönen",
+"constructorId": "ferrari",
+"team": "Ferrari",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2008,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "ferrari",
+"name": "Ferrari"
+}
+},
+{
+"season": 2009,
+"driverId": "button",
+"driver": "Jenson Button",
+"constructorId": "brawn",
+"team": "Brawn",
+"constructorsChampion": {
+"constructorId": "brawn",
+"name": "Brawn"
+}
+},
+{
+"season": 2010,
+"driverId": "vettel",
+"driver": "Sebastian Vettel",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "red_bull",
+"name": "Red Bull"
+}
+},
+{
+"season": 2011,
+"driverId": "vettel",
+"driver": "Sebastian Vettel",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "red_bull",
+"name": "Red Bull"
+}
+},
+{
+"season": 2012,
+"driverId": "vettel",
+"driver": "Sebastian Vettel",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "red_bull",
+"name": "Red Bull"
+}
+},
+{
+"season": 2013,
+"driverId": "vettel",
+"driver": "Sebastian Vettel",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "red_bull",
+"name": "Red Bull"
+}
+},
+{
+"season": 2014,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2015,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2016,
+"driverId": "rosberg",
+"driver": "Nico Rosberg",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2017,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2018,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2019,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2020,
+"driverId": "hamilton",
+"driver": "Lewis Hamilton",
+"constructorId": "mercedes",
+"team": "Mercedes",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2021,
+"driverId": "max_verstappen",
+"driver": "Max Verstappen",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "mercedes",
+"name": "Mercedes"
+}
+},
+{
+"season": 2022,
+"driverId": "max_verstappen",
+"driver": "Max Verstappen",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "red_bull",
+"name": "Red Bull"
+}
+},
+{
+"season": 2023,
+"driverId": "max_verstappen",
+"driver": "Max Verstappen",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "red_bull",
+"name": "Red Bull"
+}
+},
+{
+"season": 2024,
+"driverId": "max_verstappen",
+"driver": "Max Verstappen",
+"constructorId": "red_bull",
+"team": "Red Bull",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+},
+{
+"season": 2025,
+"driverId": "norris",
+"driver": "Lando Norris",
+"constructorId": "mclaren",
+"team": "McLaren",
+"constructorsChampion": {
+"constructorId": "mclaren",
+"name": "McLaren"
+}
+}
+]

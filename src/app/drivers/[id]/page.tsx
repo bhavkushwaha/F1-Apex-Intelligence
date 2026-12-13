@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getDriver, getDriverCareer, getSchedule } from "@/lib/f1";
-import { currentYear } from "@/lib/jolpica";
+import { getChampions, getDriver, getDriverCareer } from "@/lib/f1";
 import { teamColor } from "@/lib/teams";
 import { fmtDate } from "@/lib/format";
 import { Panel, SourceError, Stat } from "@/components/ui";
@@ -23,10 +22,10 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
   let error: string | null = null;
   let driver: Awaited<ReturnType<typeof getDriver>> = null;
   let career: Awaited<ReturnType<typeof getDriverCareer>> | null = null;
-  let roundsThisYear = 0;
+  let titles: number[] = [];
   try {
     [driver, career] = await Promise.all([getDriver(id), getDriverCareer(id)]);
-    roundsThisYear = (await getSchedule(currentYear())).length;
+    titles = (await getChampions()).filter((c) => c.driverId === id && !c.live).map((c) => c.season);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
@@ -40,12 +39,25 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
   const poles = results.filter(({ r }) => r.grid === "1").length;
   const fastest = results.filter(({ r }) => r.FastestLap?.rank === "1").length;
   const points = results.reduce((s, { r }) => s + Number(r.points || 0), 0);
-  const titles = career.seasons.filter((s) => s.s?.position === "1" && (Number(s.season) < currentYear() || Number(s.round) >= roundsThisYear)).map((s) => s.season);
+  // season-by-season summary built from race results (sprint points are not included)
+  const bySeason = new Map<number, { season: number; teams: Map<string, string>; races: number; wins: number; podiums: number; points: number; best: number }>();
+  for (const { race, r } of results) {
+    const y = Number(race.season);
+    if (!bySeason.has(y)) bySeason.set(y, { season: y, teams: new Map(), races: 0, wins: 0, podiums: 0, points: 0, best: 99 });
+    const s = bySeason.get(y)!;
+    s.teams.set(r.Constructor.constructorId, r.Constructor.name);
+    s.races++;
+    const pos = Number(r.position);
+    if (pos === 1) s.wins++;
+    if (pos <= 3) s.podiums++;
+    if (Number.isFinite(pos)) s.best = Math.min(s.best, pos);
+    s.points += Number(r.points || 0);
+  }
+  const seasons = [...bySeason.values()].sort((a, b) => a.season - b.season);
+  const maxPod = Math.max(1, ...seasons.map((s) => s.podiums));
   const latestTeam = results.at(-1)?.r.Constructor;
   const color = `#${teamColor(latestTeam?.constructorId)}`;
   const age = driver.dateOfBirth ? Math.floor((Date.now() - new Date(driver.dateOfBirth).getTime()) / (365.25 * 86400_000)) : null;
-  const bestSeason = Math.min(...career.seasons.map((s) => Number(s.s?.position || 99)));
-  const maxPos = Math.max(20, ...career.seasons.map((s) => Number(s.s?.position || 0)));
 
   return (
     <div className="grid gap-4">
@@ -73,21 +85,23 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
         <Stat label="Podiums" value={podiums} />
         <Stat label="Pole starts" value={poles} sub="started from P1" />
         <Stat label="Fastest laps" value={fastest} sub="recorded from 2004" />
-        <Stat label="Points" value={Math.round(points)} />
-        <Stat label="Best finish in title" value={Number.isFinite(bestSeason) && bestSeason < 99 ? `P${bestSeason}` : "—"} />
+        <Stat label="Race points" value={Math.round(points)} sub="sprints not included" />
+        <Stat label="Seasons" value={seasons.length} sub={seasons.length ? `${seasons[0].season}–${seasons[seasons.length - 1].season}` : undefined} />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
-        <Panel title="Championship position by season" right={<span className="text-xs font-normal text-mute">taller is better</span>}>
+        <Panel title="Wins and podiums by season" right={<span className="text-xs font-normal text-mute">solid: wins · faded: podiums · purple year: title</span>}>
           <div className="flex h-56 items-end gap-1 overflow-x-auto p-4">
-            {career.seasons.map((s) => {
-              const pos = Number(s.s?.position || maxPos);
-              const h = ((maxPos + 1 - pos) / maxPos) * 100;
+            {seasons.map((s) => {
+              const c = `#${teamColor([...s.teams.keys()].at(-1))}`;
+              const champ = titles.includes(s.season);
               return (
-                <Link key={s.season} href={`/standings?season=${s.season}`} className="group flex min-w-[26px] flex-1 flex-col items-center justify-end gap-1" title={`${s.season}: P${s.s?.positionText}, ${s.s?.points} pts with ${s.s?.Constructors?.[0]?.name}`}>
-                  <span className="num text-[10px] text-ink-2">P{s.s?.positionText}</span>
-                  <div className="w-full rounded-t-sm transition-[filter] group-hover:brightness-125" style={{ height: `${Math.max(4, h)}%`, background: pos === 1 ? "var(--color-purple)" : `#${teamColor(s.s?.Constructors?.[0]?.constructorId)}` }} />
-                  <span className="num text-[10px] text-mute">{String(s.season).slice(2)}</span>
+                <Link key={s.season} href={`/standings?season=${s.season}`} className="group flex h-full min-w-[26px] flex-1 flex-col items-center justify-end gap-1" title={`${s.season}: ${s.wins} wins, ${s.podiums} podiums, ${s.points} pts with ${[...s.teams.values()].join(" / ")}`}>
+                  <span className="num text-[10px] text-ink-2">{s.podiums || ""}</span>
+                  <div className="relative w-full rounded-t-sm" style={{ height: `${Math.max(2, (s.podiums / maxPod) * 100)}%`, background: `${c}55` }}>
+                    <div className="absolute inset-x-0 bottom-0 rounded-t-sm" style={{ height: `${s.podiums ? (s.wins / s.podiums) * 100 : 0}%`, background: c }} />
+                  </div>
+                  <span className={`num text-[10px] ${champ ? "font-bold text-purple" : "text-mute"}`}>{String(s.season).slice(2)}</span>
                 </Link>
               );
             })}
@@ -96,15 +110,16 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
         <Panel title="Seasons">
           <div className="max-h-[300px] overflow-auto scroll-thin">
             <table className="tbl">
-              <thead><tr><th>Season</th><th>Team</th><th className="r">Pos</th><th className="r">Wins</th><th className="r">Points</th></tr></thead>
+              <thead><tr><th>Season</th><th>Team</th><th className="r">Races</th><th className="r">Best</th><th className="r">Wins</th><th className="r">Points</th></tr></thead>
               <tbody>
-                {[...career.seasons].reverse().map((s) => (
+                {[...seasons].reverse().map((s) => (
                   <tr key={s.season}>
-                    <td><Link className="hover:underline" href={`/standings?season=${s.season}`}>{s.season}</Link></td>
-                    <td><span className="inline-flex items-center gap-2"><span className="stripe" style={{ background: `#${teamColor(s.s?.Constructors?.[0]?.constructorId)}` }} />{s.s?.Constructors?.map((c) => c.name).join(" / ")}</span></td>
-                    <td className={`r num font-bold ${s.s?.position === "1" ? "text-purple" : ""}`}>{s.s?.positionText}</td>
-                    <td className="r num">{s.s?.wins}</td>
-                    <td className="r num">{s.s?.points}</td>
+                    <td><Link className={`hover:underline ${titles.includes(s.season) ? "font-bold text-purple" : ""}`} href={`/standings?season=${s.season}`}>{s.season}</Link></td>
+                    <td><span className="inline-flex items-center gap-2"><span className="stripe" style={{ background: `#${teamColor([...s.teams.keys()].at(-1))}` }} />{[...s.teams.values()].join(" / ")}</span></td>
+                    <td className="r num">{s.races}</td>
+                    <td className="r num">{s.best < 99 ? `P${s.best}` : "—"}</td>
+                    <td className="r num">{s.wins}</td>
+                    <td className="r num">{Math.round(s.points * 10) / 10}</td>
                   </tr>
                 ))}
               </tbody>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { driverName, getAllPoles, getAllWinners, getChampions } from "@/lib/f1";
+import { driverName, getAllPoles, getAllWinners, getChampions, type Champion } from "@/lib/f1";
 import { teamColor } from "@/lib/teams";
 import { PageHead, Panel, SourceError } from "@/components/ui";
 
@@ -14,50 +14,52 @@ function top(map: Map<string, Leader>, n = 12) {
 }
 
 export default async function History() {
-  let error: string | null = null;
-  let champs: Awaited<ReturnType<typeof getChampions>> | null = null;
-  const wins = new Map<string, Leader>(), teamWins = new Map<string, Leader>(), poles = new Map<string, Leader>(), titles = new Map<string, Leader>();
-  let races = 0;
+  let champs: Champion[] = [];
   try {
-    const [c, w, p] = await Promise.all([getChampions(), getAllWinners(), getAllPoles().catch(() => [])]);
-    champs = c;
-    races = w.length;
-    const bump = (m: Map<string, Leader>, id: string, name: string, color: string, href?: string) => {
-      const cur = m.get(id) || { id, name, value: 0, color, href };
-      cur.value++;
-      cur.color = color;
-      m.set(id, cur);
-    };
-    for (const race of w) for (const r of race.Results || []) {
-      bump(wins, r.Driver.driverId, driverName(r.Driver), `#${teamColor(r.Constructor.constructorId)}`, `/drivers/${r.Driver.driverId}`);
-      bump(teamWins, r.Constructor.constructorId, r.Constructor.name, `#${teamColor(r.Constructor.constructorId)}`);
-    }
-    for (const race of p) for (const q of race.QualifyingResults || []) {
-      bump(poles, q.Driver.driverId, driverName(q.Driver), `#${teamColor(q.Constructor.constructorId)}`, `/drivers/${q.Driver.driverId}`);
-    }
-    for (const d of c.drivers) if (d.s) bump(titles, d.s.Driver.driverId, driverName(d.s.Driver), `#${teamColor(d.s.Constructors[0]?.constructorId)}`, `/drivers/${d.s.Driver.driverId}`);
+    champs = await getChampions();
   } catch (e) {
-    error = e instanceof Error ? e.message : String(e);
+    return <><PageHead title="History" /><SourceError message={e instanceof Error ? e.message : String(e)} /></>;
   }
-  if (error || !champs) return <><PageHead title="History" /><SourceError message={error || ""} /></>;
+  const wins = new Map<string, Leader>(), teamWins = new Map<string, Leader>(), poles = new Map<string, Leader>(), titles = new Map<string, Leader>(), teamTitles = new Map<string, Leader>();
+  const bump = (m: Map<string, Leader>, id: string, name: string, color: string, href?: string) => {
+    const cur = m.get(id) || { id, name, value: 0, color, href };
+    cur.value++;
+    cur.color = color;
+    m.set(id, cur);
+  };
+  for (const c of champs) {
+    if (c.live) continue;
+    bump(titles, c.driverId, c.driver, `#${teamColor(c.constructorId)}`, `/drivers/${c.driverId}`);
+    if (c.constructorsChampion) bump(teamTitles, c.constructorsChampion.constructorId, c.constructorsChampion.name, `#${teamColor(c.constructorsChampion.constructorId)}`);
+  }
+  // Wins and poles need a dozen archive pages each; they're cached for a day once fetched.
+  let races = 0, winsError: string | null = null;
+  const [w, p] = await Promise.all([getAllWinners().catch((e: Error) => { winsError = e.message; return []; }), getAllPoles().catch(() => [])]);
+  races = w.length;
+  for (const race of w) for (const r of race.Results || []) {
+    bump(wins, r.Driver.driverId, driverName(r.Driver), `#${teamColor(r.Constructor.constructorId)}`, `/drivers/${r.Driver.driverId}`);
+    bump(teamWins, r.Constructor.constructorId, r.Constructor.name, `#${teamColor(r.Constructor.constructorId)}`);
+  }
+  for (const race of p) for (const q of race.QualifyingResults || []) {
+    bump(poles, q.Driver.driverId, driverName(q.Driver), `#${teamColor(q.Constructor.constructorId)}`, `/drivers/${q.Driver.driverId}`);
+  }
 
-  const thisYear = new Date().getUTCFullYear();
-  const constructorBy = new Map(champs.constructors.map((c) => [c.season, c.s]));
-  const decades = new Map<number, typeof champs.drivers>();
-  for (const d of champs.drivers) {
-    const dec = Math.floor(Number(d.season) / 10) * 10;
+  const decades = new Map<number, Champion[]>();
+  for (const c of champs) {
+    const dec = Math.floor(c.season / 10) * 10;
     if (!decades.has(dec)) decades.set(dec, []);
-    decades.get(dec)!.push(d);
+    decades.get(dec)!.push(c);
   }
+  const pending = winsError ? "The race archive is busy right now; reload in a minute to fill this in." : undefined;
 
   return (
     <div>
-      <PageHead title="History" sub={`Every world champion since 1950 and the all-time records, across ${races.toLocaleString()} Grands Prix.`} />
+      <PageHead title="History" sub={`Every world champion since 1950${races ? ` and the all-time records across ${races.toLocaleString()} Grands Prix` : ""}.`} />
       <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
         <Board title="Most drivers' titles" rows={top(titles, 10)} />
-        <Board title="Most race wins" rows={top(wins)} />
-        <Board title="Most pole positions" rows={top(poles)} note={poles.size ? "Qualifying data is complete from 2003; earlier poles come from the archive where recorded." : "Pole data is loading slowly; reload to try again."} />
-        <Board title="Most wins by a constructor" rows={top(teamWins)} />
+        <Board title="Most race wins" rows={top(wins)} note={wins.size ? undefined : pending} />
+        <Board title="Most pole positions" rows={top(poles)} note={poles.size ? "Counts qualifying P1 where the archive records it." : pending} />
+        <Board title="Most constructors' titles" rows={top(teamTitles, 10)} />
       </div>
 
       <h2 className="display mb-3 mt-10 text-3xl font-semibold">World champions</h2>
@@ -65,26 +67,20 @@ export default async function History() {
         {[...decades.entries()].sort((a, b) => b[0] - a[0]).map(([dec, list]) => (
           <Panel key={dec} title={`${dec}s`}>
             <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
-              {[...list].reverse().map((d) => {
-                const c = constructorBy.get(d.season);
-                const live = Number(d.season) === thisYear;
-                return (
-                  <div key={d.season} className="bg-panel p-3">
-                    <div className="flex items-baseline justify-between">
-                      <Link href={`/standings?season=${d.season}`} className="display text-2xl font-bold hover:text-purple" style={{ fontWeight: 700 }}>{d.season}</Link>
-                      {live && <span className="text-[10px] text-mute">after round {d.round}</span>}
-                    </div>
-                    {d.s && (
-                      <Link href={`/drivers/${d.s.Driver.driverId}`} className="mt-1 flex items-center gap-2 hover:underline">
-                        <span className="stripe" style={{ background: `#${teamColor(d.s.Constructors[0]?.constructorId)}` }} />
-                        <span className="truncate font-semibold">{driverName(d.s.Driver)}</span>
-                      </Link>
-                    )}
-                    <div className="mt-0.5 truncate text-xs text-ink-2">{d.s?.Constructors[0]?.name} · {d.s?.points} pts · {d.s?.wins} wins</div>
-                    {c && <div className="mt-1 truncate text-xs text-mute">Constructors: {c.Constructor.name}</div>}
+              {[...list].reverse().map((c) => (
+                <div key={c.season} className="bg-panel p-3">
+                  <div className="flex items-baseline justify-between">
+                    <Link href={`/standings?season=${c.season}`} className="display text-2xl font-bold hover:text-purple" style={{ fontWeight: 700 }}>{c.season}</Link>
+                    {c.live && <span className="text-[10px] text-mute">leader after round {c.live.round} of {c.live.of}</span>}
                   </div>
-                );
-              })}
+                  <Link href={`/drivers/${c.driverId}`} className="mt-1 flex items-center gap-2 hover:underline">
+                    <span className="stripe" style={{ background: `#${teamColor(c.constructorId)}` }} />
+                    <span className="truncate font-semibold">{c.driver}</span>
+                  </Link>
+                  <div className="mt-0.5 truncate text-xs text-ink-2">{c.team}{c.points ? ` · ${c.points} pts · ${c.wins} wins` : ""}</div>
+                  {c.constructorsChampion && <div className="mt-1 truncate text-xs text-mute">Constructors: {c.constructorsChampion.name}</div>}
+                </div>
+              ))}
             </div>
           </Panel>
         ))}
@@ -97,6 +93,7 @@ function Board({ title, rows, note }: { title: string; rows: Leader[]; note?: st
   const max = Math.max(1, ...rows.map((r) => r.value));
   return (
     <Panel title={title}>
+      {rows.length === 0 && <p className="p-4 text-sm text-mute">{note || "No data yet."}</p>}
       <ol className="grid gap-1.5 p-4">
         {rows.map((r, i) => (
           <li key={r.id} className="grid grid-cols-[18px_1fr_36px] items-center gap-2 text-sm">
@@ -109,7 +106,7 @@ function Board({ title, rows, note }: { title: string; rows: Leader[]; note?: st
           </li>
         ))}
       </ol>
-      {note && <p className="px-4 pb-3 text-[11px] text-mute">{note}</p>}
+      {note && rows.length > 0 && <p className="px-4 pb-3 text-[11px] text-mute">{note}</p>}
     </Panel>
   );
 }
